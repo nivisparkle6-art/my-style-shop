@@ -3,102 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin - My Style Shop</title>
-<style>
-*{box-sizing:border-box; font-family:Arial, sans-serif}
-body{margin:0; background:#fff5f7; color:#222}
-a{color:#111; text-decoration:none}
-.header{background:#fff; padding:14px 16px; border-bottom:1px solid #eee; position:sticky; top:0}
-.logo{font-weight:800; font-size:20px; letter-spacing:1px}
-nav{margin-top:8px; display:flex; gap:14px; flex-wrap:wrap; font-size:15px}
-nav a.active{font-weight:700; border-bottom:2px solid #ff4d6d}
-.container{max-width:520px; margin:0 auto; padding:16px}
-h1{font-size:32px}
-.card{background:#fff; border-radius:18px; padding:18px; box-shadow:0 4px 20px rgba(0,0,0,.06); margin-bottom:16px}
-.card h2{margin-top:0; font-size:24px}
-label{display:block; margin-bottom:14px; font-weight:600; font-size:15px}
-input, select, textarea{width:100%; padding:12px; margin-top:6px; border:1px solid #ddd; border-radius:10px; font-size:15px; background:#fff}
-textarea{resize:vertical}
-.checkbox{display:flex; align-items:center; gap:8px}
-.checkbox input{width:20px; height:20px; margin:0}
-/* BEAUTIFUL UPLOAD BUTTON */
-.upload-box{border:2px dashed #ffb3c1; background:#fff0f3; border-radius:14px; padding:16px; text-align:center; margin-top:6px}
-.upload-btn{display:inline-block; background:#ff4d6d; color:#fff !important; padding:12px 20px; border-radius:30px; font-weight:700; cursor:pointer}
-#photoFile{display:none}
-#fileName{font-size:13px; color:#666; margin-top:8px; display:block}
-#preview{width:100%; max-height:220px; object-fit:cover; display:none; margin-top:10px; border-radius:12px}
-.btn-primary{width:100%; background:#111; color:#fff; border:none; padding:14px; border-radius:12px; font-size:16px; font-weight:700; margin-top:6px}
-</style>
+<title>Admin - My Style Shop ✨</title>
+<link rel="stylesheet" href="admin.css">
 </head>
 <body>
 
 <div class="header">
-  <div class="logo">MY STYLE SHOP</div>
+  <div class="logo">✨ MY STYLE SHOP</div>
   <nav>
-    <a href="index.html">Home</a>
-    <a href="shop.html">Shop</a>
-    <a href="cart.html">Cart</a>
-    <a href="checkout.html">Checkout</a>
-    <a href="orders.html">Orders</a>
-    <a href="admin.html" class="active">Admin</a>
+    <a href="index.html">🏠 Home</a>
+    <a href="admin.html" class="active">⚙️ Admin</a>
   </nav>
+  <p class="subtitle">Premium Admin Dashboard</p>
 </div>
 
 <main class="container">
-  <h1>Admin Panel</h1>
+  <div class="welcome">
+    <h1>👋 Hello, Admin!</h1>
+    <p>Hosa product add madi, nin shop na manage madi.</p>
+  </div>
 
   <section class="card">
-    <h2>Add / Edit Product</h2>
+    <h2>➕ Add / Edit Product</h2>
     <form id="productForm">
       <input type="hidden" name="id" id="productId">
 
-      <label>Product name *
+      <label>🛍️ Product name *
         <input name="name" type="text" placeholder="e.g. Black T-Shirt" required>
       </label>
 
-      <label>Slug (unique) *
+      <label>🔗 Slug (unique) *
         <input name="slug" type="text" placeholder="black-t-shirt" required>
       </label>
 
-      <label>Price (₹) *
-        <input name="price" type="number" step="0.01" placeholder="499" required>
-      </label>
+      <div class="row">
+        <label>💰 Price (₹) *
+          <input name="price" type="number" step="0.01" placeholder="499" required>
+        </label>
+        <label>🏷️ Original price (₹)
+          <input name="original_price" type="number" step="0.01" placeholder="999">
+        </label>
+      </div>
 
-      <label>Original price (₹)
-        <input name="original_price" type="number" step="0.01" placeholder="999">
-      </label>
-
-      <label>Product photo *</label>
-      <div class="upload-box">
-        <label for="photoFile" class="upload-btn">📷 Photo Select Madi</label>
+      <label>📷 Product photo *</label>
+      <div class="upload-box" id="dropZone">
+        <div class="upload-icon">📸</div>
+        <label for="photoFile" class="upload-btn">Photo Select Madi</label>
         <input type="file" id="photoFile" accept="image/*" required>
         <input type="hidden" name="image_url" id="image_url">
         <span id="fileName">Yavudu photo select agilla</span>
         <img id="preview">
       </div>
 
-      <label style="margin-top:14px;">Stock *
-        <input name="stock" type="number" placeholder="10" required>
-      </label>
+      <div class="row">
+        <label>📦 Stock *
+          <input name="stock" type="number" placeholder="10" required>
+        </label>
+        <label>📂 Category
+          <select name="category">
+            <option>Men</option>
+            <option>Women</option>
+            <option>Kids</option>
+            <option>Accessories</option>
+            <option>Footwear</option>
+          </select>
+        </label>
+      </div>
 
-      <label>Category
-        <select name="category">
-          <option>Men</option><option>Women</option><option>Kids</option><option>Accessories</option><option>Footwear</option>
-        </select>
-      </label>
+      <label class="checkbox"><input name="is_featured" type="checkbox"> ⭐ Is Featured</label>
 
-      <label class="checkbox"><input name="is_featured" type="checkbox"> Is Featured</label>
-
-      <label>Description
+      <label>📝 Description
         <textarea name="description" rows="4" placeholder="Product description..."></textarea>
       </label>
 
-      <button type="submit" class="btn-primary">Add Product</button>
+      <button type="submit" class="btn-primary">🚀 Add Product</button>
     </form>
   </section>
 
   <section class="card">
-    <h2>All Products</h2>
+    <h2>📦 All Products</h2>
     <div id="productsList"></div>
   </section>
 </main>
@@ -108,7 +91,7 @@ textarea{resize:vertical}
 document.getElementById('photoFile').addEventListener('change', function(e){
   const file = e.target.files[0];
   if(!file) return;
-  document.getElementById('fileName').textContent = file.name;
+  document.getElementById('fileName').textContent = '✅ ' + file.name;
   const reader = new FileReader();
   reader.onload = function(){
     document.getElementById('image_url').value = reader.result;
