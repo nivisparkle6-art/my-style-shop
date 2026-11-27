@@ -1,0 +1,18 @@
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#29242a;background:#fff8fb}
+.header{position:relative;text-align:center;background:#fff;padding:24px 16px 18px;border-bottom:1px solid #f2dce7}
+.brand{font-size:27px;font-weight:800;color:#b72e73}.brand span{color:#e16a9f}
+.header p{margin:7px 0 0;color:#76636d}.admin-link{position:absolute;right:18px;top:22px;color:#a12d66;text-decoration:none;font-size:14px}
+main{max-width:1100px;margin:auto;padding:20px}
+.hero{background:linear-gradient(120deg,#f8cfe0,#fff0f6);border-radius:22px;padding:34px 30px;margin:5px 0 22px}
+.eyebrow{font-size:12px;letter-spacing:2px;color:#9b3266;font-weight:bold}
+.hero h1{font-size:clamp(28px,5vw,46px);margin:10px 0;color:#64223f}.hero p{color:#6e4d5d}
+.toolbar{display:flex;gap:10px;margin-bottom:20px}.toolbar input,.toolbar select{padding:12px;border:1px solid #e5cbd8;border-radius:10px;background:white;font-size:15px}.toolbar input{flex:1;min-width:0}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.card{background:#fff;border:1px solid #f0dce6;border-radius:15px;overflow:hidden;box-shadow:0 4px 12px #8c46650c;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#f6eaf0}.card-content{padding:13px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:16px;margin:0;line-height:1.35}.category-label{font-size:12px;color:#a64d79}.description{font-size:13px;color:#766a70;line-height:1.4}
+.price{font-size:19px;font-weight:bold;color:#8e1f56}.buy{display:block;text-align:center;background:#c33d7b;color:white;text-decoration:none;padding:11px;border-radius:9px;font-weight:bold;margin-top:auto}.buy:hover{background:#a82d67}
+.message{text-align:center;color:#77636e;padding:15px}.empty{grid-column:1/-1;text-align:center;padding:35px;color:#7b6471}
+footer{text-align:center;padding:25px 18px;color:#806c76;font-size:12px}
+@media(max-width:850px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){main{padding:13px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero{padding:25px 20px}.toolbar{flex-direction:column}.header{padding-right:75px;padding-left:75px}.card-content{padding:10px}.card h3{font-size:14px}}

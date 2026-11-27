@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Style Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">My Style Shop <span>♡</span></div>
+    <p>Handpicked finds • Shop your favourites</p>
+    <a class="admin-link" href="/admin.html">Admin</a>
+  </header>
+  <main>
+    <section class="hero">
+      <div><span class="eyebrow">YOUR DAILY FINDS</span><h1>Lovely products.<br>Lovely prices.</h1>
+      <p>Explore products picked just for you.</p></div>
+    </section>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search products..." aria-label="Search products">
+      <select id="category"><option value="">All categories</option></select>
+    </div>
+    <div id="message" class="message"></div>
+    <section id="products" class="products" aria-live="polite"></section>
+  </main>
+  <footer>Product purchases are completed on the seller's website. Affiliate links may earn us a commission at no extra cost to you.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
