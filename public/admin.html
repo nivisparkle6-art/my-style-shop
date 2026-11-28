@@ -1,97 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin - My Style Shop ✨</title>
-<link rel="stylesheet" href="admin.css">
-</head>
-<body>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop Admin</title><link rel="stylesheet" href="admin.css"></head>
+<body><main class="wrap"><a href="/">← Back to shop</a><h1>Product Admin</h1>
+<p class="hint">Use your private Admin Key from the .env file. Keep it secret.</p>
+<label>Admin Key <input id="key" type="password" autocomplete="off" placeholder="Enter your admin key"></label>
+<section class="panel"><h2>Add a product</h2><form id="productForm">
+<label>Product name *<input name="name" required></label>
+<label>Description<textarea name="description" rows="3"></textarea></label>
+<div class="row"><label>Price (₹) *<input name="price" type="number" min="0" step="0.01" required></label><label>Category<input name="category" placeholder="Fashion, Home, Beauty..."></label></div>
 
-<div class="header">
-  <div class="logo">✨ MY STYLE SHOP</div>
-  <nav>
-    <a href="index.html">🏠 Home</a>
-    <a href="admin.html" class="active">⚙️ Admin</a>
-  </nav>
-  <p class="subtitle">Premium Admin Dashboard</p>
+<!-- PHOTO UPLOAD - URL BADLU IDU -->
+<label>Product photo *</label>
+<div class="upload-box" style="border:2px dashed #ffb3c1;background:#fff0f3;border-radius:14px;padding:16px;text-align:center;margin-bottom:14px">
+  <label for="photoFile" style="display:inline-block;background:#ff4d6d;color:#fff;padding:12px 20px;border-radius:30px;font-weight:700;cursor:pointer">📷 Photo Select Madi</label>
+  <input type="file" id="photoFile" accept="image/*" style="display:none">
+  <input type="hidden" name="image_url" id="image_url">
+  <span id="fileName" style="font-size:13px;color:#666;margin-top:8px;display:block">Yavudu photo select agilla</span>
+  <img id="preview" style="width:100%;max-height:220px;object-fit:cover;display:none;margin-top:10px;border-radius:12px">
 </div>
 
-<main class="container">
-  <div class="welcome">
-    <h1>👋 Hello, Admin!</h1>
-    <p>Hosa product add madi, nin shop na manage madi.</p>
-  </div>
-
-  <section class="card">
-    <h2>➕ Add / Edit Product</h2>
-    <form id="productForm">
-      <input type="hidden" name="id" id="productId">
-
-      <label>🛍️ Product name *
-        <input name="name" type="text" placeholder="e.g. Black T-Shirt" required>
-      </label>
-
-      <label>🔗 Slug (unique) *
-        <input name="slug" type="text" placeholder="black-t-shirt" required>
-      </label>
-
-      <div class="row">
-        <label>💰 Price (₹) *
-          <input name="price" type="number" step="0.01" placeholder="499" required>
-        </label>
-        <label>🏷️ Original price (₹)
-          <input name="original_price" type="number" step="0.01" placeholder="999">
-        </label>
-      </div>
-
-      <label>📷 Product photo *</label>
-      <div class="upload-box" id="dropZone">
-        <div class="upload-icon">📸</div>
-        <label for="photoFile" class="upload-btn">Photo Select Madi</label>
-        <input type="file" id="photoFile" accept="image/*" required>
-        <input type="hidden" name="image_url" id="image_url">
-        <span id="fileName">Yavudu photo select agilla</span>
-        <img id="preview">
-      </div>
-
-      <div class="row">
-        <label>📦 Stock *
-          <input name="stock" type="number" placeholder="10" required>
-        </label>
-        <label>📂 Category
-          <select name="category">
-            <option>Men</option>
-            <option>Women</option>
-            <option>Kids</option>
-            <option>Accessories</option>
-            <option>Footwear</option>
-          </select>
-        </label>
-      </div>
-
-      <label class="checkbox"><input name="is_featured" type="checkbox"> ⭐ Is Featured</label>
-
-      <label>📝 Description
-        <textarea name="description" rows="4" placeholder="Product description..."></textarea>
-      </label>
-
-      <button type="submit" class="btn-primary">🚀 Add Product</button>
-    </form>
-  </section>
-
-  <section class="card">
-    <h2>📦 All Products</h2>
-    <div id="productsList"></div>
-  </section>
-</main>
-
-<script src="admin.js"></script>
+<label>Meesho affiliate / buy link *<input name="affiliate_url" type="url" required placeholder="Paste your affiliate link"></label>
+<button type="submit">Add Product</button></form><p id="status"></p></section>
+<section class="panel"><h2>Current products</h2><div id="list">Loading…</div></section>
+</main><script src="admin.js"></script>
 <script>
 document.getElementById('photoFile').addEventListener('change', function(e){
   const file = e.target.files[0];
   if(!file) return;
-  document.getElementById('fileName').textContent = '✅ ' + file.name;
+  document.getElementById('fileName').textContent = file.name;
   const reader = new FileReader();
   reader.onload = function(){
     document.getElementById('image_url').value = reader.result;
@@ -104,3 +40,5 @@ document.getElementById('photoFile').addEventListener('change', function(e){
 </script>
 </body>
 </html>
+
+
